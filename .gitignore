@@ -1,3 +1,39 @@
-/nbproject/private/
-/build/
-/dist/
+# Apache Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# Apache NetBeans
+nbproject/private/
+nb-configuration.xml
+nbactions.xml
+nbactions-*.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+.vscode/
+.factorypath
+
+# Локальные конфигурации с секретами
+application-local.properties
+db-local.properties
+bot-local.properties
+.env
+
+# ОС и временные файлы
+.DS_Store
+Thumbs.db
+*.log

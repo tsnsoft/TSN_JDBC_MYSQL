@@ -1,21 +1,31 @@
 # TSN_JDBC_MYSQL
-Простейший пример работы с базой данных MySQL через JDBC в NetBeans
 
-![srcreenshot](Screenshot_1.png)
+Простой учебный пример подключения к MySQL и чтения любой таблицы через JDBC (**Apache Maven**, **JDK 17 / 21 / 25 LTS**, **UTF-8**, **JUnit 5**).
 
-![srcreenshot](Screenshot_2.png)
+> Прежняя версия проекта (NetBeans Ant + JDK 11) сохранена в теге [`v1-ant`](../../tree/v1-ant).
 
-![srcreenshot](Screenshot_3.png)
+## Скриншоты
 
-```
-CREATE TABLE `my_books` (
-  `id` int(11) NOT NULL,
-  `name` varchar(50) NOT NULL,
-  `author` varchar(50) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+![Вывод программы TSN_JDBC_MYSQL](screenshot1.png)
 
-INSERT INTO my_books (id, `name`, author) VALUES (1, 'Effective Java', 'Joshua Bloch');
-INSERT INTO my_books (id, `name`, author) VALUES (2, 'Java Concurrency in Practice', 'Brian Goetz');
-INSERT INTO my_books (id, `name`, author) VALUES (3, 'Современное визуальное программирование', 'Талипов С.Н.');
+![Прохождение модульных тестов JUnit 5 на H2](screenshot2.png)
+
+## Структура проекта
+
+- `src/main/java/tsn/jdbc/mysql/Launch.java` – единственный основной класс: читает параметры из `db.properties` (или `DB_URL`, `DB_USER`, `DB_PASSWORD`), выполняет `SELECT` и универсально выводит любую таблицу через `ResultSetMetaData`.
+- `src/main/resources/db.properties` – настройки подключения (часовой пояс UTC+5, UTF-8).
+- `src/main/resources/schema.sql` – SQL-скрипт создания базы `tsn_demo` и таблицы `my_books`.
+- `src/test/java/tsn/jdbc/mysql/LaunchTest.java` – модульный тест JUnit 5 (работает автономно на H2 без запуска MySQL).
+
+## Подготовка и запуск
+
+1. Выполните скрипт `src/main/resources/schema.sql` в MySQL.
+2. Укажите пароль БД в `src/main/resources/db.properties` или в переменной окружения `DB_PASSWORD`.
+3. В **Apache NetBeans** откройте проект через `pom.xml` и нажмите **Run (F6)**, либо используйте команды:
+
+```bash
+mvn clean test
+mvn exec:java
+mvn package
+java -jar target/tsn-jdbc-mysql-2.0.0.jar
 ```
